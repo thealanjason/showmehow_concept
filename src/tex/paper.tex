@@ -1079,7 +1079,7 @@ coverage explicit and checkable against a concrete study.
 This rubric is prescriptive: it states what a robust study must satisfy.
 In their current state, the three use cases (Section~\ref{sec:usecases}) each satisfy a substantial subset of the criteria.
 All three studies provide a per-OS, per-architecture lock file or container image for each unit.
-The hemolysis study also runs end-to-end without unit-code changes on Linux, macOS, and Windows, and a new human collaborator reproduced it from a repository clone.
+The hemolysis study also runs end-to-end without unit-code changes on Linux, macOS, and Windows, and a new human collaborator reproduced it from a repository clone, with setup taking only a few minutes.
 The mass flow study couples its units in a live loop through a language-agnostic protocol and, on interruption, resumes without rerunning completed simulations.
 Furthermore, the GPE benchmark, available in both Nextflow and Snakemake, shows that the unit contract criterion makes a study independent of the SWMS.
 Numerical equivalence of outputs across operating systems has not yet been verified systematically, as it is contingent on the random-state seeding criterion being fully implemented.
