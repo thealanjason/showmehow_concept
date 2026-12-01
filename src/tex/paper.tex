@@ -779,7 +779,7 @@ whenever any of these change, and re-running the same command resumes
 automatically. Nextflow achieves the same through a work directory with
 per-task hashes that incorporate task inputs, script content, software
 environment, container, and a session identifier; re-running the same command
-starts fresh because the session identifier changes, so the \texttt{--resume}
+starts fresh because the session identifier changes, so the \texttt{-resume}
 flag is required to resume from cached results. The work directory accumulates
 over time and requires periodic cleanup with \texttt{nextflow clean}.
 Beyond that, neither manager tracks changes to resources not declared as
