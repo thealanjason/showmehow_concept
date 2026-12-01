@@ -479,9 +479,9 @@ it requires a dedicated message broker, a running database instance, and Python
 plugin wrappers for each code. ColonyOS~\cite{kristiansson2025colonyos} provides
 language-agnostic orchestration across geographically dispersed compute nodes
 through a centralised server that executors poll over HTTP, at the cost of a
-persistent broker and database that all participants must connect to. All four require either dedicated infrastructure or adoption of an existing
-tool ecosystem, limiting their accessibility for general-purpose computational
-studies.
+persistent broker and database that all participants must connect to. All four require dedicated infrastructure or that the units of a study conform
+to the platform's own tool format. For studies that cannot meet or do not warrant
+these requirements, an alternative is needed.
 
 \paragraph{Complementary standards.}
 CWL~\cite{crusoe2022cwl} provides a vendor-neutral standard for portable
