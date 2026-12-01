@@ -450,15 +450,10 @@ dependency graph but require custom tooling outside standard SWMS environment
 directives.
 Six SWMSs are evaluated in~\cite{diercks2023evaluation} against
 reproducibility and reuse criteria, finding per-process environment
-specification the most portable approach, but identifying an unresolved
-tradeoff between strongly-typed process interfaces and wrapper overhead that
-forces unit-code modification. Cohen-Boulakia et al.~\cite{cohenboulakia2017workflows}
+specification the most portable approach. Cohen-Boulakia et al.~\cite{cohenboulakia2017workflows}
 evaluate SWMSs against four reproducibility levels and find that most fail to
-meet system-wide packaging criteria, cannot update broken environments without
-manual intervention, and require high technical skill to connect workflows
-across different systems; their analysis covers life-science pipelines where
-units share a common runtime and does not address settings where units differ
-in language, operating system, and infrastructure. In all cases, SWMSs leave
+meet system-wide packaging criteria and cannot update broken environments
+without manual intervention. In all cases, SWMSs leave
 it to the team to decide how units should be packaged and how data should be
 serialised at their boundaries.
 
@@ -468,24 +463,22 @@ across heterogeneous distributed infrastructure, handling job scheduling, data
 movement, and fault tolerance at scale. It treats each unit as a black box,
 making no prescription about how units should be packaged or what format data
 should take at their boundaries. The Galaxy Project~\cite{galaxycommunity2024galaxy}
-enforces reproducibility through a managed tool ecosystem, primarily for
-bioinformatics; each tool must be registered in Galaxy's ToolShed with a
-descriptor specifying its dependencies and parameters, coupling reproducibility
-to Galaxy's own ecosystem. AiiDA~\cite{huber2020aiida} provides graph-database
-provenance tracking and automated workflow execution across multiple research
-domains; its provenance records capture all computational steps and data dependencies
-in a queryable graph, richer than the execution logs SWMSs natively produce, but
-it requires a dedicated message broker, a running database instance, and Python
-plugin wrappers for each code. ColonyOS~\cite{kristiansson2025colonyos} provides
-language-agnostic orchestration across geographically dispersed compute nodes
-through a centralised server that executors poll over HTTP, at the cost of a
-persistent broker and database that all participants must connect to. All four require dedicated infrastructure or that the units of a study conform
+enforces reproducibility through a managed tool collection, primarily for
+bioinformatics. Each tool must be registered in Galaxy's ToolShed with a
+descriptor of its dependencies and parameters. AiiDA~\cite{huber2020aiida} provides graph-database
+provenance tracking and automated workflow execution across research domains.
+Its provenance graph is richer than the execution logs of SWMSs, but it requires
+a message broker, a database instance, and Python plugin wrappers for each code.
+ColonyOS~\cite{kristiansson2025colonyos} provides
+language-agnostic orchestration across dispersed compute nodes through a central
+server that executors poll over HTTP, but it requires a persistent broker and
+database for all participants. All four require dedicated infrastructure or that the units of a study conform
 to the platform's own tool format. For studies that cannot meet or do not warrant
 these requirements, an alternative is needed.
 
 \paragraph{Complementary standards.}
 CWL~\cite{crusoe2022cwl} provides a vendor-neutral standard for portable
-workflow definitions, specifying \emph{what} to run and how steps connect, but
+workflow definitions, specifying what to run and how steps connect, but
 does not prescribe how units should be isolated from one another, how data
 should be serialised at unit boundaries, or how Pattern~C
 (Section~\ref{sec:patterns}) should be handled when a unit runs as a long-lived
