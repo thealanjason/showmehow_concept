@@ -117,8 +117,7 @@ exhibit, making findability, accessibility, interoperability, and reusability
 central goals in scientific research. Yet while these goals are well established, a concrete path to achieve them
 in the face of heterogeneity across data, methods, computational infrastructure,
 and collaborators is far from straightforward. Having individually reproducible
-and reusable components does not guarantee a reproducible and reusable system;
-none of the FAIR properties is inherited once components are pieced together.
+and reusable components does not guarantee a reproducible and reusable system.
 For example, two components that each run reliably in isolation may still fail
 when connected if their compute environments conflict.
 Some teams even turn to SWMSs to build and operate
@@ -130,19 +129,20 @@ Taken together, these observations point to a deeper issue: modern
 computational research can no longer be reduced to ensuring the FAIRness of
 individual components or assembling software components and data pipelines.
 The system that emerges is more than the sum of its parts and tends to grow
-fragile as it evolves. Hence, we adopt the following definition for a computational study.
+fragile as it evolves. Hence, we adopt the following definition of a computational study and state its consequence for FAIR properties.
 
 \medskip
 \noindent{\setlength{\fboxsep}{8pt}%
 \fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\hyphenpenalty=10000 \exhyphenpenalty=10000
 A computational study is a goal-oriented, strongly coupled
 sociotechnical system in which data, computational units, and human
-collaborators interact bidirectionally to generate value.}}}
+collaborators interact bidirectionally to generate value.
+In such a study, FAIR properties are not inherited from its assembled FAIR components.}}}
 \medskip
 
 This perspective reveals challenges that existing approaches do not address.
-FAIR properties are not inherited when individual components are pieced together,
-and existing tools leave the practical challenges of building and maintaining
+Existing tools leave the practical challenges of building and maintaining
 such computational studies to human collaborators.
 
 We characterise the practical challenges that motivate the approach
@@ -1130,7 +1130,7 @@ adverse conditions, and support modular extensibility
 diverse domains, team compositions, and workflow patterns.
 
 As future work, several directions are worth pursuing. The robustness rubric
-provides a prescriptive checklist; quantitative scoring, and measuring the effort a team needs to build a study, reproduce it, or onboard a new collaborator, call for further work. Streaming and digital-twin studies,
+provides a prescriptive checklist. Scoring studies quantitatively against it, and measuring the effort a team needs to build a study, reproduce it, or onboard a new collaborator, call for further work. Such effort should be compared with and without the approach, across several teams and studies of varying complexity, heterogeneity and size. Streaming and digital-twin studies,
 where a model receives continuous live input, would require adopting SWMSs designed for streaming execution, such as those catalogued by the
 Workflows Community Initiative~\cite{suter2025terminology}. In the presented use cases, code and container images are hosted on GitHub; storing large workflow data in data repositories such as Zenodo, and versioning it jointly with the code, merits further attention. Moreover, studies employing SHOWME.how already make explicit the unit contracts ---
 the input, output, script, and environment specifications of each unit --- that
